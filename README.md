@@ -1,5 +1,8 @@
 # OS Academy — Computer Operating Systems: Zero to Hero
 
+> **[Open the English interactive course](Learn.html)**
+> Download the HTML file and open it in your browser. Each of the 36 chapters has three checked steps. Progress stays in this browser when local storage is available. The original course is documented below.
+
 คอร์สภาษาไทย + ศัพท์เทคนิคอังกฤษ แบบ self-paced เน้น OS internals ไม่ใช่แค่การใช้คำสั่ง Linux/Windows
 
 ## Quick start (Windows / Linux / macOS)

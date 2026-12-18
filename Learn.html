@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operating Systems • Fieldnotes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#183b35;font:16px/1.55 system-ui,sans-serif;--ink:#143f36;--lime:#d8f89f;--border:#d9e1da}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:12px 19px;background:#e9efe9;font-weight:650}button:disabled{cursor:default;opacity:.55}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d18836;outline-offset:3px}
+aside{position:fixed;inset:0 auto 0 0;width:310px;background:var(--ink);color:white;display:flex;flex-direction:column;padding:28px 17px 12px}
+.brand{font:italic 29px Georgia;display:flex;gap:10px;align-items:center}.brand b{background:var(--lime);width:30px;height:26px;clip-path:polygon(0 0,45% 17%,45% 100%,0 82%,0 0,55% 17%,100% 0,100% 82%,55% 100%,55% 17%)}aside header{padding:0 10px}aside h2{font-size:20px;margin:30px 0 8px}progress{width:100%;height:7px;accent-color:var(--lime);display:block;margin:12px 0}progress::-webkit-progress-bar{background:#42675d;border-radius:6px}progress::-webkit-progress-value{background:var(--lime);border-radius:6px}
+aside p{color:#cae2d9;font-size:13px;margin:0 0 22px}nav{overflow:auto;scrollbar-width:thin;scrollbar-color:#598075 transparent}nav button{display:flex;gap:10px;text-align:left;align-items:baseline;width:100%;font-size:14px;padding:12px 9px;background:none;font-weight:500}nav span{font:13px monospace;color:#c2d9cd}nav i{margin-left:auto;font-style:normal;color:var(--lime)}nav button[aria-current]{background:#305d50;color:var(--lime)}nav button:enabled:hover{background:#406e5e}
+main{margin-left:310px;padding:30px 5vw 70px}article{max-width:825px;margin:auto}.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.meta{color:#526b63;font-size:13px}.eyebrow{font:700 12px/1.5 monospace;letter-spacing:1.4px;text-transform:uppercase;color:#427161}
+h1{font:clamp(35px,4.3vw,58px)/1.07 Georgia;letter-spacing:-1px;margin:25px 0 20px}.guide{background:#e4eddb;border-radius:17px;padding:21px 25px;position:relative;overflow:hidden}.guide p{margin:7px 0 0;font-size:18px;max-width:94%}.guide:after{content:"";position:absolute;width:110px;height:160px;background:repeating-radial-gradient(ellipse,transparent 0 6px,#84ab8150 7px 8px);right:-63px;top:-65px;transform:rotate(32deg)}
+.steps{display:flex;gap:8px;margin:24px 0 12px}.steps div{flex:1;border-top:4px solid #d8dfd8;padding-top:7px;font-size:13px;color:#62726e}.steps .current,.steps .done{color:var(--ink);border-color:#25745d;font-weight:700}
+section{border:1px solid var(--border);border-radius:20px;padding:clamp(18px,3vw,34px);background:white;box-shadow:0 8px 22px #29453506}h2{line-height:1.3}section h2{margin:6px 0 19px;font-size:clamp(21px,2vw,27px);overflow-wrap:anywhere}label{display:flex;gap:14px;align-items:center;border:1px solid #ccd8cf;border-radius:12px;padding:13px;margin:9px 0;cursor:pointer;overflow-wrap:anywhere}label:hover{background:#f6faef}label:has(:checked){background:#eff9de;border-color:#40744b;box-shadow:inset 0 0 0 1px #40744b}input[type=radio]{accent-color:var(--ink);width:18px;height:18px;flex:none}input[type=text]{padding:14px;border:1px solid #90ad9d;border-radius:10px;width:100%}.primary{background:var(--ink);color:white}.primary:enabled:hover{background:#246656}.actions{margin-top:20px}.quiet{background:transparent;text-decoration:underline;padding:6px 0;font-size:14px}.note{padding:15px;background:#e9f6e4;border-radius:10px;margin-top:15px;overflow-wrap:anywhere}.error{color:#8e3c18;background:#fff0e3}details{margin-top:20px}summary{cursor:pointer}#menu{display:none}#feedback:empty{display:none}#sound{margin-top:10px}#save{font-size:13px;color:#526b63}#review p{overflow-wrap:anywhere}
+@media(max-width:850px){aside{position:static;width:100%;padding:17px 12px}aside h2{margin:12px 0 0;font-size:17px}aside p{margin:0}#menu{display:block;background:#305d50;font-size:14px;padding:8px 12px}nav{display:none;max-height:42vh;margin-top:16px}nav.open{display:block}main{margin:0;padding:22px 4vw}h1{margin:18px 0}.guide{padding:17px}.guide p{font-size:16px}.steps{margin-top:18px}.brand{font-size:24px}}
+</style>
+</head>
+<body>
+<aside><header><div class="line"><div class="brand"><b></b>Fieldnotes</div><button id="menu" aria-expanded="false" aria-controls="list">Chapters ☰</button></div>
+<h2>Operating Systems</h2><progress aria-label="Course progress"></progress><p id="progress"></p></header><nav id="list" aria-label="Chapters"></nav></aside>
+<main><article>
+<div class="line"><span class="eyebrow" id="number"></span><span id="save"></span></div>
+<h1 tabindex="-1"></h1>
+<div class="guide"><div class="eyebrow">How to approach it</div><p id="lesson"></p></div>
+<div class="steps"></div>
+<section><div class="eyebrow" id="task"></div><h2 id="question"></h2>
+<form><div id="answers" role="group" aria-labelledby="question"></div>
+<div id="feedback" aria-live="polite"></div>
+<div class="line actions"><button type="button" class="quiet" id="hint">Show a hint</button><button class="primary" id="check">Check answer →</button></div></form>
+<div id="review"></div></section>
+<p class="meta">Complete each step in order. You can revisit any finished chapter from the chapter list.</p>
+</article></main>
+<script type="application/json" id="course">{
+ "key": "OS",
+ "lang": "",
+ "chapters": [
+  {
+   "title": "Operating system boundaries",
+   "lesson": "Follow a command from the user to a privileged service.",
+   "steps": [
+    [
+     "Interpret typed commands",
+     "Shell"
+    ],
+    [
+     "Request a kernel service",
+     "System call"
+    ],
+    [
+     "Manage hardware resources",
+     "Kernel"
+    ]
+   ]
+  },
+  {
+   "title": "Computer resources",
+   "lesson": "Trace a calculation from storage into execution.",
+   "steps": [
+    [
+     "Keep files after shutdown",
+     "SSD"
+    ],
+    [
+     "Hold active working data",
+     "RAM"
+    ],
+    [
+     "Execute instructions",
+     "CPU"
+    ]
+   ]
+  },
+  {
+   "title": "Lab isolation",
+   "lesson": "Run experiments inside a disposable guest with a recovery point.",
+   "steps": [
+    [
+     "Physical system running the VM",
+     "Host"
+    ],
+    [
+     "OS under test",
+     "Guest"
+    ],
+    [
+     "Saved VM state",
+     "Snapshot"
+    ]
+   ]
+  },
+  {
+   "title": "Building C programs",
+   "lesson": "Trace hello.c to a running program in a Unix shell.",
+   "steps": [
+    [
+     "Human-readable input",
+     "hello.c"
+    ],
+    [
+     "Build executable",
+     "cc hello.c -o hello"
+    ],
+    [
+     "Launch local executable",
+     "./hello"
+    ]
+   ]
+  },
+  {
+   "title": "Boot sequence",
+   "lesson": "Identify who hands control to the next component.",
+   "steps": [
+    [
+     "Initialize hardware first",
+     "Firmware"
+    ],
+    [
+     "Load the selected kernel",
+     "Bootloader"
+    ],
+    [
+     "Start user services as PID 1",
+     "Init system"
+    ]
+   ]
+  },
+  {
+   "title": "Execution modes",
+   "lesson": "A controlled entry allows ordinary applications to request privileged work.",
+   "steps": [
+    [
+     "Ordinary application code",
+     "User mode"
+    ],
+    [
+     "Controlled OS service entry",
+     "System call"
+    ],
+    [
+     "Privileged driver code",
+     "Kernel mode"
+    ]
+   ]
+  },
+  {
+   "title": "Process states",
+   "lesson": "Distinguish waiting for CPU time from waiting for an event.",
+   "steps": [
+    [
+     "Eligible but awaiting CPU",
+     "Ready"
+    ],
+    [
+     "Executing instructions",
+     "Running"
+    ],
+    [
+     "Waiting for disk completion",
+     "Blocked"
+    ]
+   ]
+  },
+  {
+   "title": "Unix process creation",
+   "lesson": "A shell can create a child, replace its program and collect its status.",
+   "steps": [
+    [
+     "Create child",
+     "fork"
+    ],
+    [
+     "Replace program image",
+     "exec"
+    ],
+    [
+     "Collect child exit status",
+     "wait"
+    ]
+   ]
+  },
+  {
+   "title": "CPU scheduling",
+   "lesson": "Compare how the next runnable job is chosen.",
+   "steps": [
+    [
+     "Arrival order without preemption",
+     "FCFS"
+    ],
+    [
+     "Rotate fixed time slices",
+     "Round robin"
+    ],
+    [
+     "Choose minimum estimated burst first",
+     "SJF"
+    ]
+   ]
+  },
+  {
+   "title": "Thread context",
+   "lesson": "Threads share a process address space but retain execution state.",
+   "steps": [
+    [
+     "Local call frames per thread",
+     "Stack"
+    ],
+    [
+     "Shared dynamic allocations",
+     "Process heap"
+    ],
+    [
+     "Address of next instruction",
+     "Program counter"
+    ]
+   ]
+  },
+  {
+   "title": "Shared updates",
+   "lesson": "Two threads read 5 and each writes 6. One increment disappears.",
+   "steps": [
+    [
+     "Name the lost-update cause",
+     "Race condition"
+    ],
+    [
+     "Protect a multi-step critical section",
+     "Mutex"
+    ],
+    [
+     "Indivisible increment primitive",
+     "Atomic add"
+    ]
+   ]
+  },
+  {
+   "title": "Bounded buffers",
+   "lesson": "Represent empty slots and filled slots with separate counts.",
+   "steps": [
+    [
+     "Producer checks available space",
+     "Empty count"
+    ],
+    [
+     "Consumer checks available data",
+     "Full count"
+    ],
+    [
+     "Protect shared queue indices",
+     "Mutex"
+    ]
+   ]
+  },
+  {
+   "title": "Progress failures",
+   "lesson": "Look for waiting, repeated activity or a scheduling dependency.",
+   "steps": [
+    [
+     "Each task holds a lock the other needs",
+     "Deadlock"
+    ],
+    [
+     "Both keep yielding without progress",
+     "Livelock"
+    ],
+    [
+     "Low priority owner delays urgent task",
+     "Priority inversion"
+    ]
+   ]
+  },
+  {
+   "title": "Interprocess communication",
+   "lesson": "Select the communication mechanism by data path.",
+   "steps": [
+    [
+     "Shell command stream",
+     "Pipe"
+    ],
+    [
+     "Endpoint across hosts",
+     "Network socket"
+    ],
+    [
+     "Map the same memory into two processes",
+     "Shared memory"
+    ]
+   ]
+  },
+  {
+   "title": "Memory layout",
+   "lesson": "Classify storage by lifetime in a typical compiled program.",
+   "steps": [
+    [
+     "Executable instructions",
+     "Text segment"
+    ],
+    [
+     "Nested function frames",
+     "Stack"
+    ],
+    [
+     "Dynamically allocated objects",
+     "Heap"
+    ]
+   ]
+  },
+  {
+   "title": "Address translation",
+   "lesson": "With 4 KiB pages, divide the byte address by 4096 and discard the remainder.",
+   "steps": [
+    [
+     "Page of address 1023",
+     "0"
+    ],
+    [
+     "Page of 4096",
+     "1"
+    ],
+    [
+     "Page of 9000",
+     "2"
+    ]
+   ],
+   "example": "Address 13,000 equals 3 × 4,096 + 712. The page is 3 and the offset is 712."
+  },
+  {
+   "title": "Lazy memory",
+   "lesson": "Trace what happens when a mapping needs kernel attention.",
+   "steps": [
+    [
+     "CPU reports a page access exception",
+     "Page fault"
+    ],
+    [
+     "Load a page only on first use",
+     "Demand paging"
+    ],
+    [
+     "Duplicate a shared page on modification",
+     "Copy-on-write"
+    ]
+   ]
+  },
+  {
+   "title": "Page eviction",
+   "lesson": "Three frames contain A, B, C in arrival order. Access A again, then B.",
+   "steps": [
+    [
+     "Oldest arrival under FIFO",
+     "A"
+    ],
+    [
+     "Most recently used",
+     "B"
+    ],
+    [
+     "LRU victim",
+     "C"
+    ]
+   ]
+  },
+  {
+   "title": "Memory pressure",
+   "lesson": "Classify where capacity is lost or recovered.",
+   "steps": [
+    [
+     "Waste inside an allocated block",
+     "Internal fragmentation"
+    ],
+    [
+     "Free space split into small holes",
+     "External fragmentation"
+    ],
+    [
+     "Backing store for displaced anonymous pages",
+     "Swap"
+    ]
+   ]
+  },
+  {
+   "title": "Standard descriptors",
+   "lesson": "Unix processes conventionally inherit three numbered streams.",
+   "steps": [
+    [
+     "Standard input",
+     "0"
+    ],
+    [
+     "Standard output",
+     "1"
+    ],
+    [
+     "Standard error",
+     "2"
+    ]
+   ],
+   "example": "In a shell pipeline, the next process reads descriptor 0. Diagnostics normally travel separately on descriptor 2."
+  },
+  {
+   "title": "File names",
+   "lesson": "Follow a path to the underlying filesystem object.",
+   "steps": [
+    [
+     "Maps a name to an inode number",
+     "Directory entry"
+    ],
+    [
+     "Holds ownership and mode",
+     "Inode"
+    ],
+    [
+     "Stores another path as its target",
+     "Symbolic link"
+    ]
+   ]
+  },
+  {
+   "title": "Disk timing",
+   "lesson": "Separate movement, rotation and actual transfer on a hard drive.",
+   "steps": [
+    [
+     "Move the head to a track",
+     "Seek time"
+    ],
+    [
+     "Wait for the sector to rotate into place",
+     "Rotational latency"
+    ],
+    [
+     "Move the bytes",
+     "Transfer time"
+    ]
+   ]
+  },
+  {
+   "title": "Crash consistency",
+   "lesson": "Separate temporary writes from recovery records and explicit flush requests.",
+   "steps": [
+    [
+     "Hold dirty file pages in RAM",
+     "Page cache"
+    ],
+    [
+     "Record changes for recovery",
+     "Journal"
+    ],
+    [
+     "Request file synchronization",
+     "fsync"
+    ]
+   ]
+  },
+  {
+   "title": "Device completion",
+   "lesson": "Follow an asynchronous request to completion.",
+   "steps": [
+    [
+     "Translate OS request to device operations",
+     "Driver"
+    ],
+    [
+     "Transfer data directly to memory",
+     "DMA"
+    ],
+    [
+     "Notify CPU of completion by hardware signal",
+     "Interrupt"
+    ]
+   ]
+  },
+  {
+   "title": "Linux inspection",
+   "lesson": "Choose a virtual file for each observation.",
+   "steps": [
+    [
+     "System memory summary",
+     "/proc/meminfo"
+    ],
+    [
+     "Current process status",
+     "/proc/self/status"
+    ],
+    [
+     "Network device classes",
+     "/sys/class/net"
+    ]
+   ]
+  },
+  {
+   "title": "Windows objects",
+   "lesson": "Follow a user request to a kernel-managed object.",
+   "steps": [
+    [
+     "Process-local object reference",
+     "Handle"
+    ],
+    [
+     "Manage object names and references",
+     "Object Manager"
+    ],
+    [
+     "Coordinate driver requests",
+     "I/O Manager"
+    ]
+   ]
+  },
+  {
+   "title": "Access decisions",
+   "lesson": "Trace a protected operation from caller to authorization.",
+   "steps": [
+    [
+     "Requesting identity",
+     "Subject"
+    ],
+    [
+     "Protected file",
+     "Object"
+    ],
+    [
+     "List of access entries",
+     "ACL"
+    ]
+   ]
+  },
+  {
+   "title": "Hypervisors",
+   "lesson": "Identify where the virtualization layer runs.",
+   "steps": [
+    [
+     "Directly on hardware",
+     "Type 1"
+    ],
+    [
+     "Hosted by another OS",
+     "Type 2"
+    ],
+    [
+     "Virtualized operating system",
+     "Guest"
+    ]
+   ]
+  },
+  {
+   "title": "Container isolation",
+   "lesson": "Linux separates visibility, quotas and privileged operations.",
+   "steps": [
+    [
+     "Hide other process IDs",
+     "PID namespace"
+    ],
+    [
+     "Restrict CPU consumption",
+     "CPU cgroup"
+    ],
+    [
+     "Divide root privileges",
+     "Capabilities"
+    ]
+   ]
+  },
+  {
+   "title": "TCP server lifecycle",
+   "lesson": "After socket creation, a server needs an address, a queue and a connected peer.",
+   "steps": [
+    [
+     "Assign local endpoint",
+     "bind"
+    ],
+    [
+     "Enable incoming connections",
+     "listen"
+    ],
+    [
+     "Obtain connected client socket",
+     "accept"
+    ]
+   ]
+  },
+  {
+   "title": "Bottleneck triage",
+   "lesson": "Find the resource that stays busy while requests queue.",
+   "steps": [
+    [
+     "Runnable queue grows with all cores busy",
+     "CPU saturation"
+    ],
+    [
+     "Repeated swap activity and page pressure",
+     "Memory pressure"
+    ],
+    [
+     "High device latency and deep disk queue",
+     "Storage congestion"
+    ]
+   ]
+  },
+  {
+   "title": "Performance evidence",
+   "lesson": "Match the measurement to the question.",
+   "steps": [
+    [
+     "Count completed jobs per second",
+     "Throughput metric"
+    ],
+    [
+     "Estimate where CPU time goes by sampling",
+     "Profiler"
+    ],
+    [
+     "Record ordered runtime events",
+     "Tracer"
+    ]
+   ]
+  },
+  {
+   "title": "Kernel organization",
+   "lesson": "Compare where core OS services execute.",
+   "steps": [
+    [
+     "Most services inside kernel",
+     "Monolithic kernel"
+    ],
+    [
+     "Minimal privileged core with user services",
+     "Microkernel"
+    ],
+    [
+     "Add functionality to a running modular kernel",
+     "Loadable module"
+    ]
+   ]
+  },
+  {
+   "title": "xv6 lab cycle",
+   "lesson": "Separate producing binaries from running and inspecting them.",
+   "steps": [
+    [
+     "Build from source",
+     "make"
+    ],
+    [
+     "Emulate hardware",
+     "QEMU"
+    ],
+    [
+     "Inspect breakpoints",
+     "GDB"
+    ]
+   ]
+  },
+  {
+   "title": "System call contract",
+   "lesson": "Design a read-only teaching call that returns a process count.",
+   "steps": [
+    [
+     "Define valid arguments",
+     "Input contract"
+    ],
+    [
+     "Specify count or error",
+     "Return contract"
+    ],
+    [
+     "Exercise invalid arguments",
+     "Negative test"
+    ]
+   ]
+  },
+  {
+   "title": "Scheduler experiment",
+   "lesson": "Change one factor and hold workload constant across repeated trials.",
+   "steps": [
+    [
+     "Original scheduler result",
+     "Baseline"
+    ],
+    [
+     "Time slice being varied",
+     "Independent variable"
+    ],
+    [
+     "Measured response time",
+     "Dependent variable"
+    ]
+   ]
+  }
+ ]
+}</script>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const {key,lang,chapters} = JSON.parse($('#course').textContent);
+const storageKey = 'fieldnotes.v1.' + key;
+const total = chapters.length * 3;
+let high = 0, saved = true;
+try {
+  const n = Number(localStorage.getItem(storageKey));
+  if (Number.isInteger(n) && n >= 0 && n <= total) high = n;
+  localStorage.setItem(storageKey,String(high));
+} catch { saved = false; }
+let position = high, passed = false;
+function status(){
+  $('#save').textContent = saved ? 'Progress saved on this device' : 'Storage unavailable · session only';
+  $('progress').max = total;
+  $('progress').value = high;
+  $('#progress').textContent = Math.floor(high/3) + ' of ' + chapters.length + ' chapters complete · ' + Math.floor(high*100/total) + '%';
+}
+function add(parent,tag,text,cls){
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (cls) node.className = cls;
+  parent.append(node);
+  return node;
+}
+function showMenu(open){
+  $('#list').classList.toggle('open',open);
+  $('#menu').setAttribute('aria-expanded',String(open));
+  if(open) $('nav [aria-current]')?.scrollIntoView({block:'nearest'});
+}
+$('#menu').onclick = () => showMenu(!$('#list').classList.contains('open'));
+function jump(to){
+  if(to > high || to < 0) return;
+  position = to;
+  showMenu(false);
+  render();
+  $('h1').focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+function sidebar(index){
+  status();
+  const list = $('#list');
+  list.replaceChildren();
+  chapters.forEach((c,i)=>{
+    const item = add(list,'button','');
+    add(item,'span',String(i+1).padStart(2,'0'));
+    add(item,'strong',c.title);
+    item.disabled = i*3 > high;
+    if(i === index) item.setAttribute('aria-current','step');
+    if(i*3+3 <= high) add(item,'i','✓');
+    item.onclick = () => jump(i*3+3 <= high ? i*3 : high);
+  });
+  const active = $('nav [aria-current]');
+  if(active) list.scrollTop = Math.max(0, active.offsetTop-list.offsetTop-90);
+}
+function speak(parent,answer){
+  if(!lang || !window.speechSynthesis) return;
+  const phrase = lang==='zh-CN' ? answer.split(' ')[0] : answer;
+  const btn = add(parent,'button','Listen to the answer','quiet');
+  btn.type='button';
+  btn.id='sound';
+  btn.onclick=()=>{
+    speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(phrase);
+    utterance.lang=lang;
+    utterance.rate=.82;
+    utterance.onerror=()=>{btn.textContent='Voice unavailable on this device';};
+    speechSynthesis.speak(utterance);
+  };
+}
+function feedback(message,error=false){
+  const box = $('#feedback');
+  box.replaceChildren();
+  return add(box,'div',message,error?'note error':'note');
+}
+function render(){
+  passed=false;
+  const index=Math.floor(position/3), step=position%3;
+  sidebar(index);
+  for(const id of ['.steps','#answers','#feedback','#review']) $(id).replaceChildren();
+  const form=$('form'), check=$('#check'), hint=$('#hint'), review=$('#review');
+  form.hidden=position===total;
+  $('#number').textContent = position===total ? 'Course complete' : 'Chapter '+String(index+1).padStart(2,'0')+' / '+chapters.length;
+  if(position===total){
+    $('h1').textContent='You finished Operating Systems!';
+    $('#lesson').textContent='You completed all '+total+' steps. Choose a chapter to practice again. Your record will stay complete.';
+    $('#task').textContent='Review';
+    $('#question').textContent='Can you explain the final problem without notes?';
+    add(review,'button','Practice the final chapter','primary').onclick=()=>jump(total-3);
+    return;
+  }
+  const chapter=chapters[index], pairs=chapter.steps;
+  const [question,answer]=pairs[step];
+  const numberText = text => text.replace('−','-');
+  const numeric=pairs.every(p=>/^-?\d+(\.\d+)?$/.test(numberText(p[1])));
+  $('h1').textContent=chapter.title;
+  $('#lesson').textContent=chapter.lesson;
+  for(let i=0;i<3;i++) add($('.steps'),'div',i<step?'✓ Passed':'Step '+(i+1),i===step?'current':i<step?'done':'');
+  $('#task').textContent=numeric?'Calculate · enter a number':'Choose one answer';
+  $('#question').textContent=question;
+  const choices=$('#answers');
+  if(numeric){
+    const field=add(choices,'input','');
+    field.type='text'; field.inputMode='decimal'; field.name='answer';
+    field.setAttribute('aria-label','Numeric answer');
+    field.placeholder='Your answer';
+  } else {
+    const order=[0,1,2];
+    for(let i=2;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [order[i],order[j]]=[order[j],order[i]];
+    }
+    for(const i of order){
+      const label=add(choices,'label','');
+      const radio=add(label,'input','');
+      radio.type='radio';radio.name='answer';radio.value=pairs[i][1];
+      add(label,'span',pairs[i][1]);
+    }
+  }
+  if(step){
+    const details=add(review,'details','');
+    add(details,'summary','Review earlier answers');
+    pairs.slice(0,step).forEach(([q,a])=>add(details,'p',q+' → '+a));
+  }
+  hint.hidden=false;
+  hint.textContent=numeric?'Show worked example':'Show a hint';
+  let guided=false;
+  check.textContent='Check answer →';
+  hint.onclick=()=>{
+    if(passed) return;
+    if(!guided){
+      guided=true;
+      hint.textContent='Show solution';
+      if(numeric){
+        feedback(chapter.example || chapter.lesson);
+      } else {
+        const [other,option]=pairs[(step+2)%3];
+        feedback('Rule out “'+option+'”. It fits “'+other+'”. Compare that with the current task.');
+      }
+      return;
+    }
+    const box=feedback('Study this match, then enter it yourself. '+question+' → '+answer);
+    speak(box,answer);
+  };
+  form.onsubmit=event=>{
+    event.preventDefault();
+    if(passed){
+      jump(position+1);
+      return;
+    }
+    const value=String(new FormData(form).get('answer')||'').trim();
+    if(!value){feedback(numeric?'Enter a number first.':'Choose an answer first.',true);return;}
+    const correct=numeric ? /^[-+]?(?:\d+\.?\d*|\.\d+)$/.test(numberText(value)) && Number(numberText(value))===Number(numberText(answer)) : value===answer;
+    if(!correct){
+      const match=pairs.find(p=>p[1]===value);
+      feedback(match ? 'Try again. “'+value+'” matches “'+match[0]+'”. Look for the difference.' : 'Try again. Check the numbers and units. '+chapter.lesson,true);
+      return;
+    }
+    passed=true;
+    choices.querySelectorAll('input').forEach(input=>input.disabled=true);
+    hint.hidden=true;
+    const box=feedback('Correct! '+question+' → '+answer);
+    speak(box,answer);
+    if(position===high){
+      high++;
+      try {localStorage.setItem(storageKey,String(high));} catch {saved=false;}
+    }
+    sidebar(index);
+    $('.steps').children[step].textContent='✓ Passed';
+    check.textContent=position+1===total?'Finish course →':step===2?'Next chapter →':'Next step →';
+    if(step===2 && high>position+1){
+      const resume=add(review,'button','Return to saved progress','quiet');
+      resume.onclick=()=>jump(high);
+    }
+    check.focus({preventScroll:true});
+  };
+}
+render();
+</script></body></html>

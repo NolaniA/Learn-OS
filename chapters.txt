@@ -1,0 +1,36 @@
+Operating system boundaries|Follow a command from the user to a privileged service.|Interpret typed commands~Shell|Request a kernel service~System call|Manage hardware resources~Kernel
+Computer resources|Trace a calculation from storage into execution.|Keep files after shutdown~SSD|Hold active working data~RAM|Execute instructions~CPU
+Lab isolation|Run experiments inside a disposable guest with a recovery point.|Physical system running the VM~Host|OS under test~Guest|Saved VM state~Snapshot
+Building C programs|Trace hello.c to a running program in a Unix shell.|Human-readable input~hello.c|Build executable~cc hello.c -o hello|Launch local executable~./hello
+Boot sequence|Identify who hands control to the next component.|Initialize hardware first~Firmware|Load the selected kernel~Bootloader|Start user services as PID 1~Init system
+Execution modes|A controlled entry allows ordinary applications to request privileged work.|Ordinary application code~User mode|Controlled OS service entry~System call|Privileged driver code~Kernel mode
+Process states|Distinguish waiting for CPU time from waiting for an event.|Eligible but awaiting CPU~Ready|Executing instructions~Running|Waiting for disk completion~Blocked
+Unix process creation|A shell can create a child, replace its program and collect its status.|Create child~fork|Replace program image~exec|Collect child exit status~wait
+CPU scheduling|Compare how the next runnable job is chosen.|Arrival order without preemption~FCFS|Rotate fixed time slices~Round robin|Choose minimum estimated burst first~SJF
+Thread context|Threads share a process address space but retain execution state.|Local call frames per thread~Stack|Shared dynamic allocations~Process heap|Address of next instruction~Program counter
+Shared updates|Two threads read 5 and each writes 6. One increment disappears.|Name the lost-update cause~Race condition|Protect a multi-step critical section~Mutex|Indivisible increment primitive~Atomic add
+Bounded buffers|Represent empty slots and filled slots with separate counts.|Producer checks available space~Empty count|Consumer checks available data~Full count|Protect shared queue indices~Mutex
+Progress failures|Look for waiting, repeated activity or a scheduling dependency.|Each task holds a lock the other needs~Deadlock|Both keep yielding without progress~Livelock|Low priority owner delays urgent task~Priority inversion
+Interprocess communication|Select the communication mechanism by data path.|Shell command stream~Pipe|Endpoint across hosts~Network socket|Map the same memory into two processes~Shared memory
+Memory layout|Classify storage by lifetime in a typical compiled program.|Executable instructions~Text segment|Nested function frames~Stack|Dynamically allocated objects~Heap
+Address translation|With 4 KiB pages, divide the byte address by 4096 and discard the remainder.|Page of address 1023~0|Page of 4096~1|Page of 9000~2
+Lazy memory|Trace what happens when a mapping needs kernel attention.|CPU reports a page access exception~Page fault|Load a page only on first use~Demand paging|Duplicate a shared page on modification~Copy-on-write
+Page eviction|Three frames contain A, B, C in arrival order. Access A again, then B.|Oldest arrival under FIFO~A|Most recently used~B|LRU victim~C
+Memory pressure|Classify where capacity is lost or recovered.|Waste inside an allocated block~Internal fragmentation|Free space split into small holes~External fragmentation|Backing store for displaced anonymous pages~Swap
+Standard descriptors|Unix processes conventionally inherit three numbered streams.|Standard input~0|Standard output~1|Standard error~2
+File names|Follow a path to the underlying filesystem object.|Maps a name to an inode number~Directory entry|Holds ownership and mode~Inode|Stores another path as its target~Symbolic link
+Disk timing|Separate movement, rotation and actual transfer on a hard drive.|Move the head to a track~Seek time|Wait for the sector to rotate into place~Rotational latency|Move the bytes~Transfer time
+Crash consistency|Separate temporary writes from recovery records and explicit flush requests.|Hold dirty file pages in RAM~Page cache|Record changes for recovery~Journal|Request file synchronization~fsync
+Device completion|Follow an asynchronous request to completion.|Translate OS request to device operations~Driver|Transfer data directly to memory~DMA|Notify CPU of completion by hardware signal~Interrupt
+Linux inspection|Choose a virtual file for each observation.|System memory summary~/proc/meminfo|Current process status~/proc/self/status|Network device classes~/sys/class/net
+Windows objects|Follow a user request to a kernel-managed object.|Process-local object reference~Handle|Manage object names and references~Object Manager|Coordinate driver requests~I/O Manager
+Access decisions|Trace a protected operation from caller to authorization.|Requesting identity~Subject|Protected file~Object|List of access entries~ACL
+Hypervisors|Identify where the virtualization layer runs.|Directly on hardware~Type 1|Hosted by another OS~Type 2|Virtualized operating system~Guest
+Container isolation|Linux separates visibility, quotas and privileged operations.|Hide other process IDs~PID namespace|Restrict CPU consumption~CPU cgroup|Divide root privileges~Capabilities
+TCP server lifecycle|After socket creation, a server needs an address, a queue and a connected peer.|Assign local endpoint~bind|Enable incoming connections~listen|Obtain connected client socket~accept
+Bottleneck triage|Find the resource that stays busy while requests queue.|Runnable queue grows with all cores busy~CPU saturation|Repeated swap activity and page pressure~Memory pressure|High device latency and deep disk queue~Storage congestion
+Performance evidence|Match the measurement to the question.|Count completed jobs per second~Throughput metric|Estimate where CPU time goes by sampling~Profiler|Record ordered runtime events~Tracer
+Kernel organization|Compare where core OS services execute.|Most services inside kernel~Monolithic kernel|Minimal privileged core with user services~Microkernel|Add functionality to a running modular kernel~Loadable module
+xv6 lab cycle|Separate producing binaries from running and inspecting them.|Build from source~make|Emulate hardware~QEMU|Inspect breakpoints~GDB
+System call contract|Design a read-only teaching call that returns a process count.|Define valid arguments~Input contract|Specify count or error~Return contract|Exercise invalid arguments~Negative test
+Scheduler experiment|Change one factor and hold workload constant across repeated trials.|Original scheduler result~Baseline|Time slice being varied~Independent variable|Measured response time~Dependent variable
